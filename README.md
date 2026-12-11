@@ -6,6 +6,10 @@ A Claude skill that turns a cheap, vibe-coded landing page into a designed one, 
 |---|---|
 | ![The AI one-shot: slate background, emoji badge, gradient title, photo in a small rounded card](examples/mirage-before.jpg) | ![The finished page: black, a huge glowing title behind the head, one pink accent](examples/mirage-after.jpg) |
 
+A fresh agent with only this skill and the page on the left made this on its first pass (desktop and phone):
+
+![Before, after on desktop, and after on a phone, made by a fresh agent with the skill](examples/first-run.jpg)
+
 ## The six steps
 
 1. Cut the AI tells: the emojis, the pill badge, the gradient buttons and the filler line.
