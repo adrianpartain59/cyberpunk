@@ -1,15 +1,16 @@
 ---
-name: tech-noir
-description: Turns a cheap, vibe-coded or AI one-shot landing page into a designed "tech noir" hero like MIRAGE - pure black, a full-height subject photo, a huge glowing title running behind the subject's head, one neon accent used exactly twice, fonts with character, everything on a 12-column grid. Use when someone wants their site, landing page or hero to stop looking AI-made, vibe-coded, generic or "like every other Tailwind page", asks for a dark, cinematic, sci-fi, neon, game-trailer or movie-poster look, or says "tech noir" or "make it look like MIRAGE".
+name: cyberpunk
+description: Turns a cheap, vibe-coded or AI one-shot landing page into a designed cyberpunk hero like MIRAGE - pure black, a full-height subject photo, a huge glowing title running behind the subject's head, one neon accent used exactly twice, fonts with character, everything on a 12-column grid. Use when someone wants their site, landing page or hero to stop looking AI-made, vibe-coded, generic or "like every other Tailwind page", asks for a dark, cinematic, sci-fi, neon, game-trailer or movie-poster look, or says "cyberpunk", "Blade Runner look" or "make it look like MIRAGE".
 ---
 
-# Tech noir: from a vibe-coded page to a designed one
+# Cyberpunk: from a vibe-coded page to a designed one
 
 The cheap version of a landing page is easy to spot: slate background, Inter everywhere, a pill badge with an
 emoji, a purple-to-blue gradient title, gradient buttons with a coloured glow, and the photo stuck in a small
-rounded card on the right. This skill rebuilds that hero in six steps, in a look called **tech noir**: film noir
-(1940s crime films lit only the actor and let everything else go black) crossed with 80s sci-fi (Blade Runner
-added the neon). Black page, light only on the subject and the title, one neon colour.
+rounded card on the right. This skill rebuilds that hero in six steps, in one aesthetic picked on purpose: **cyberpunk**,
+the look movies like Blade Runner made famous. It feels like a city at night in the future, where everything is
+dark and the only light is neon. It looks expensive because almost nothing is lit, so whatever glows matters:
+the subject, the title and one neon colour.
 
 `references/look.md` has every recipe (tokens, layers, CSS). `assets/template.html` is a working single-file hero
 in this look: copy from it, don't reinvent it. `references/tells.md` lists the AI tells and what replaces each.
@@ -17,7 +18,7 @@ in this look: copy from it, don't reinvent it. `references/tells.md` lists the A
 ## Using the template
 
 The template is one file so it renders on its own. In a real project:
-- Move its `<style>` block into the project's CSS (or a new `tech-noir.css` imported once), the Google Fonts
+- Move its `<style>` block into the project's CSS (or a new `cyberpunk.css` imported once), the Google Fonts
   `<link>` into the head, and the fit `<script>` to the end of the body (in React, a `useEffect` on the hero).
 - The photo is named twice: the `<img src>` and `--photo: url(...)` in `:root`. Change both, and set
   `--photo-ratio` to its width / height.
@@ -95,9 +96,10 @@ onto the subject where they overlap. Never a pattern, grid lines or noise you ca
 - The giant word still reads, nothing important hides behind the head, and the button label is legible.
 - Show the user the before and after screenshots side by side, and name what each step changed in one line each.
 
-If the user asks why it works: tech noir comes from 1940s crime films, which lit only the actor and let the rest
-of the set go black (a lot of them were made cheap, and the dark hid the sets), and 80s sci-fi like Blade Runner
-added the neon. That's why the page is almost all black, with light only on the subject and the title.
+If the user asks why it works: an AI left alone doesn't pick an aesthetic, so it gives every page the same
+slate, gradients and little card. Leaning into one look on purpose is what makes a page stop looking vibe-coded.
+Cyberpunk works because it's a city at night: almost nothing is lit, so the few things that glow (the subject, the
+title, one pink) are where the eye goes, and that restraint is what reads as expensive.
 
 ## Rules
 - One change per step, and screenshot after steps 2, 3 and 6 at least: if a step looks worse, fix it before the

@@ -1,4 +1,4 @@
-# The tech noir look: recipes
+# The cyberpunk look: recipes
 
 Every recipe is live in `assets/template.html`; the headings below match its CSS comments. Copy from there.
 
@@ -65,8 +65,9 @@ black alone, so the grain only shows in the light).
 At 720 px and under: subject in the upper middle (`top: 21%; height: 56%`), word over it, links and the card
 hidden, copy at the bottom over a black scrim, facts in three auto-width cells.
 
-## Where it comes from (for explaining it)
+## Why it works (for explaining it)
 
-Tech noir is film noir crossed with science fiction (Blade Runner, The Terminator). 1940s noir lit only the actor
-and let the rest go black; a lot of those films were made cheap and the dark hid the sets. 80s sci-fi added the
-neon. So: a black page, light only on the subject and the title, one neon colour.
+Cyberpunk is the look movies like Blade Runner made famous: a city at night in the future, everything dark, the
+only light is neon. On a page that means black, light only on the subject and the title, and one neon colour. It
+reads as expensive because almost nothing is lit, so whatever glows matters. And it is a choice: an AI left alone
+doesn't pick an aesthetic, which is why every one-shot page looks the same.

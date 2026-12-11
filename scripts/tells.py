@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the AI / vibe-coded tells in a site's source, each with the fix from the tech-noir steps.
+"""List the AI / vibe-coded tells in a site's source, each with the fix from the six steps.
 
   python3 scripts/tells.py <project dir or file> [--max 200]
 

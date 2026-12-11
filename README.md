@@ -1,8 +1,8 @@
-# tech-noir
+# cyberpunk
 
 A Claude skill that turns a cheap, vibe-coded landing page into a designed one, in six steps.
 
-| Before: what an AI one-shots | After: tech noir |
+| Before: what an AI one-shots | After: cyberpunk |
 |---|---|
 | ![The AI one-shot: slate background, emoji badge, gradient title, photo in a small rounded card](examples/mirage-before.jpg) | ![The finished page: black, a huge glowing title behind the head, one pink accent](examples/mirage-after.jpg) |
 
@@ -19,16 +19,17 @@ A fresh agent with only this skill and the page on the left made this on its fir
 5. Line everything up on a 12-column grid, with the same few gaps everywhere.
 6. Use one accent color only twice: on the subject and on the main button.
 
-The look is called **tech noir**: film noir crossed with sci-fi. 1940s crime films lit only the actor and let the
-rest of the set go black (a lot of them were made cheap, and the dark hid the sets), and 80s sci-fi like Blade
-Runner added the neon. So the page is almost all black, with light only on the subject and the title.
+The look is **cyberpunk**, the one movies like Blade Runner made famous: a city at night in the future, where
+everything is dark and the only light is neon. It looks expensive because almost nothing is lit, so whatever glows
+matters. And it's picked on purpose: an AI left alone doesn't choose an aesthetic, which is why every one-shot page
+looks the same.
 
 ## Install
 
 Claude Code:
 
 ```bash
-git clone https://github.com/adrianpartain59/tech-noir ~/.claude/skills/tech-noir
+git clone https://github.com/adrianpartain59/cyberpunk ~/.claude/skills/cyberpunk
 ```
 
 Any agent that reads skills from a folder works the same way: put this repo where it looks for `SKILL.md`.
@@ -37,7 +38,7 @@ Any agent that reads skills from a folder works the same way: put this repo wher
 
 Open your project and ask:
 
-> Use the tech-noir skill on my landing page.
+> Use the cyberpunk skill on my landing page.
 
 You need one strong subject image: a person, character or product, ideally a cutout with a transparent
 background. The skill screenshots the page, lists the AI tells it finds, makes the six changes one at a time, and
