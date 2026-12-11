@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA</title>
+<!-- tech-noir hero template. One file, no build step. Put the subject photo next to it as photo.png
+     (a cutout with a transparent background works best), replace the copy, keep the structure.
+     Every section of the CSS is named in references/look.md. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Lexend+Exa:wght@300;400&family=Michroma&display=swap">
+<style>
+/* ===== Tokens ===== */
+:root {
+  --bg: #000000;
+  --ink: #F5F5F5;                      /* headings, values, primary labels */
+  --ink-2: rgba(245, 245, 245, .66);   /* secondary text: still AA on black */
+  --glow: #4D9FFF;                     /* the title's light */
+  --glow-hi: #8DC3FF;
+  --word: #D3E5FB;                     /* the giant word's letters */
+  --navy: #172440;                     /* the aurora */
+  --accent: #FF2E88;                   /* the ONE accent: the subject's light + the main button, nothing else */
+  --accent-hi: #FF6BAA;
+  --accent-ink: #000000;               /* black on #FF2E88 is 6.09:1 */
+  --line: rgba(245, 245, 245, .14);
+  --line-2: rgba(245, 245, 245, .36);
+
+  --f-giant: "Michroma", "Eurostile", sans-serif;
+  --f-display: "Lexend Exa", system-ui, sans-serif;
+  --f-ui: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* grid: 12 columns, 24 px gutters, 64 px side margins at 1440 */
+  --pad: clamp(24px, 4.4445vw, 64px);
+  --pad-y: clamp(24px, 3.5556vh, 32px);
+  --gap: 24px;
+  /* the only spacing steps */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px; --s-8: 48px;
+  /* the type scale: 11 · 16 · 24 · 54 + the giant word */
+  --fs-label: 11px; --fs-body: 16px; --fs-stat: 24px; --fs-h1: clamp(36px, 3.75vw, 54px);
+  --fs-giant: 18vw;                    /* set by the fit script at the bottom */
+
+  --photo: url("photo.png");           /* used by the masks that keep light on the subject */
+  --photo-ratio: 1024 / 1536;          /* the photo's width / height */
+  --word-top: 25.8vh;                  /* where the word's caps start: tune so the subject's eyes cross its middle */
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--f-ui); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, p { margin: 0; }
+a { color: inherit; }
+
+/* ===== The five text styles (nothing else gets its own size) ===== */
+.t-label { font: 500 var(--fs-label)/16px var(--f-ui); letter-spacing: .16em; text-transform: uppercase; }
+.t-body { font: 300 var(--fs-body)/1.625 var(--f-display); letter-spacing: -.01em; }
+.t-stat { font: 300 var(--fs-stat)/1 var(--f-display); letter-spacing: -.02em; }
+.t-h1 { font: 300 var(--fs-h1)/1.04 var(--f-display); letter-spacing: -.04em; }
+.t-brand { font: 400 13px/1 var(--f-giant); letter-spacing: .32em; text-transform: uppercase; }
+.t-body, .t-stat, .t-h1, .t-trim { text-box: trim-both cap alphabetic; }
+
+/* ===== The page: one viewport, one grid. Art layers sit behind, absolutely placed. =====
+   z-order: aurora 0 · grain 1 · giant word 2 · subject 3 · phone scrim 4 · text 5 · nav 7 · top grain 8 */
+.page { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate; background: var(--bg);
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "nav" "." "kicker" "word" "." "stage";
+  grid-template-rows: auto calc(var(--word-top) - var(--pad-y) - 80px) auto auto minmax(var(--s-6), 1fr) auto;
+  padding: var(--pad-y) var(--pad); }
+
+/* ===== Atmosphere: a glow rising from below, and grain ===== */
+.aurora { position: absolute; inset: -10% -10% -20%; z-index: 0; pointer-events: none; filter: blur(30px);
+  background:
+    radial-gradient(34% 30% at 32% 104%, rgba(77, 159, 255, .42), rgba(77, 159, 255, 0) 100%),
+    radial-gradient(26% 24% at 72% 104%, rgba(77, 159, 255, .2), rgba(77, 159, 255, 0) 100%),
+    radial-gradient(70% 46% at 42% 110%, rgba(23, 36, 64, .95), rgba(23, 36, 64, 0) 100%); }
+.grain, .grain-top { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain { z-index: 1; opacity: .35; }
+.grain-top { z-index: 8; opacity: .22; }
+
+/* ===== The giant word: neon, behind the head =====
+   Pale letters with a tight edge glow, over a blurred copy (the bloom) cut into soft scan bands. */
+.giant-wrap { grid-area: word; position: relative; z-index: 2; margin: 0 calc(-1 * var(--pad)); display: flex; justify-content: center;
+  font: 400 var(--fs-giant)/1 var(--f-giant); pointer-events: none; }
+.giant { position: relative; isolation: isolate; padding: .35em .5em; margin: -.35em -.5em; text-box: trim-both cap alphabetic;
+  text-transform: uppercase; white-space: nowrap; color: var(--word);
+  text-shadow: 0 0 .012em rgba(141, 195, 255, .7), 0 0 .028em rgba(77, 159, 255, .45); }
+.g-glow { position: absolute; z-index: -1; inset: -.3em; padding: .65em .8em; text-box: trim-both cap alphabetic; color: var(--glow);
+  text-shadow: 0 0 .05em rgba(77, 159, 255, .6), 0 0 .1em rgba(77, 159, 255, .42), 0 0 .18em rgba(77, 159, 255, .28), 0 0 .3em rgba(77, 159, 255, .14);
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0, #000 .04em, rgba(0,0,0,.45) .062em, rgba(0,0,0,.45) .082em, #000 .104em);
+  mask-image: repeating-linear-gradient(180deg, #000 0, #000 .04em, rgba(0,0,0,.45) .062em, rgba(0,0,0,.45) .082em, #000 .104em); }
+.streak { position: absolute; left: -2.5%; top: -.03em; width: 61%; height: .018em; border-radius: 50%; opacity: .28; mix-blend-mode: screen;
+  box-shadow: 0 0 .06em rgba(77, 159, 255, .9);
+  background: linear-gradient(90deg, rgba(77,159,255,0), rgba(141,195,255,.55) 35%, #fff 50%, rgba(141,195,255,.55) 65%, rgba(77,159,255,0)); }
+
+/* ===== The figure: the subject, full height, edges faded into the black ===== */
+.figure { position: absolute; z-index: 3; right: 7.5%; top: 0; height: 130%; aspect-ratio: var(--photo-ratio);
+  -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 9%), linear-gradient(0deg, transparent 0, #000 14%),
+    linear-gradient(90deg, rgba(0,0,0,.3) 0, rgba(0,0,0,.6) 18%, #000 34%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image: linear-gradient(270deg, transparent 0, #000 9%), linear-gradient(0deg, transparent 0, #000 14%),
+    linear-gradient(90deg, rgba(0,0,0,.3) 0, rgba(0,0,0,.6) 18%, #000 34%);
+  mask-composite: intersect, intersect; }
+.figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* the title's light spilling onto the hair where it passes behind (only the subject catches it) */
+.spill, .accent-light { position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: var(--photo) 0 0 / 100% 100% no-repeat; mask: var(--photo) 0 0 / 100% 100% no-repeat; }
+.spill { mix-blend-mode: screen;
+  background: radial-gradient(24% 9% at 31% 26%, rgba(141, 195, 255, .32), rgba(77, 159, 255, .12) 50%, rgba(77, 159, 255, 0) 100%); }
+/* Accent on the subject: tints one part (a lens, a screen, an LED) in the accent. Move --lx/--ly/--lw/--lh onto
+   that part. Delete it if the photo already glows in the accent colour. */
+.accent-light { --lx: 74%; --ly: 26%; --lw: 14%; --lh: 6%; mix-blend-mode: color;
+  background: radial-gradient(var(--lw) var(--lh) at var(--lx) var(--ly), var(--accent) 60%, rgba(255, 46, 136, 0) 100%); }
+
+/* ===== Nav: logo on the left margin, links centred, outlined button on the right margin ===== */
+.nav { grid-area: nav; position: relative; z-index: 7; height: 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.brand { justify-self: start; text-decoration: none; }
+.links { display: flex; gap: var(--s-7); }
+.links a { color: var(--ink-2); text-decoration: none; transition: color .2s; }
+.links a:hover, .links a:focus-visible { color: var(--ink); }
+.nav-cta { justify-self: end; height: 40px; padding: 0 20px; display: inline-flex; align-items: center; text-decoration: none;
+  border: 1px solid var(--line-2); transition: border-color .2s, color .2s; }
+.nav-cta:hover { border-color: var(--glow); color: var(--glow-hi); }
+.page a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
+
+/* ===== Kicker: what used to be the pill badge ===== */
+.kicker { grid-area: kicker; position: relative; z-index: 5; margin: 0 0 var(--s-6); color: var(--glow); }
+.kicker::before { content: ""; display: inline-block; width: 24px; height: 1px; margin-right: var(--s-3); vertical-align: .32em; background: var(--glow); }
+
+/* ===== The stage: copy in columns 1-6, facts under a hairline, a card in columns 10-12 ===== */
+.stage { grid-area: stage; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.copy { grid-column: 1 / 7; grid-row: 1; position: relative; z-index: 5; }
+.copy h1 { text-shadow: 0 0 40px rgba(0, 0, 0, .9); }
+.lede { margin-top: var(--s-5); max-width: 40ch; color: var(--ink-2); text-wrap: pretty; }
+.ctas { margin-top: var(--s-6); display: flex; align-items: center; gap: var(--s-6); flex-wrap: wrap; }
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--s-4); height: 48px; padding: 0 var(--s-5);
+  color: var(--accent-ink); text-decoration: none; transition: transform .2s; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transition: background .2s;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+.btn:hover { transform: translateY(-1px); }
+.btn:hover::before { background: var(--accent-hi); }
+.cta2 { display: inline-flex; align-items: center; gap: var(--s-3); text-decoration: none; transition: color .2s; }
+.cta2 .tri { width: 0; height: 0; border-left: 9px solid var(--glow); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.cta2:hover { color: var(--glow-hi); }
+.facts { grid-column: 1 / 7; grid-row: 2; position: relative; z-index: 5; margin-top: var(--s-7); padding-top: 20px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); border-top: 1px solid var(--line); }
+.fact b { display: block; font-weight: 300; }
+.fact > span { display: block; margin-top: var(--s-3); color: var(--ink-2); white-space: nowrap; text-shadow: 0 0 2px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.85); }
+.card { grid-column: 10 / 13; grid-row: 1 / 3; align-self: end; position: relative; z-index: 5; padding: var(--s-2); text-decoration: none;
+  background: rgba(0, 0, 0, .72); border: 1px solid var(--line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.card .thumb { position: relative; display: block; aspect-ratio: 16 / 9; border: 1px solid var(--line);
+  background: var(--photo) 99% 22% / 230% auto no-repeat, radial-gradient(70% 90% at 70% 40%, var(--navy), rgba(23, 36, 64, 0) 70%), #000; }
+.card .play { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; border: 1.5px solid var(--glow);
+  background: rgba(0, 0, 0, .6); display: grid; place-items: center; }
+.card .play::after { content: ""; border-left: 12px solid var(--glow); border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+.card-row { display: flex; justify-content: space-between; margin: var(--s-4) var(--s-2) var(--s-2); }
+.card-row span:last-child { color: var(--ink-2); }
+
+.scrim { display: none; }
+
+/* ===== Tablet ===== */
+@media (max-width: 1100px) {
+  .card { display: none; }
+  .copy, .facts { grid-column: 1 / 8; }
+  .figure { top: 4%; height: 128%; }
+}
+/* ===== Phone: subject in the upper middle, word over it, copy at the bottom over a scrim ===== */
+@media (max-width: 720px) {
+  .page { grid-template-rows: auto auto auto 1fr auto; grid-template-areas: "nav" "kicker" "word" "." "stage"; padding: 24px; }
+  .nav { grid-template-columns: 1fr 1fr; }
+  .links { display: none; }
+  .kicker { margin: 80px 0 var(--s-5); }
+  .figure { top: 21%; right: -6%; height: 56%; }
+  .scrim { display: block; position: absolute; inset: auto 0 0; height: 52%; z-index: 4; pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, .82) 30%, rgba(0, 0, 0, 0)); }
+  .aurora { inset: -10% -30% -10%; }
+  .stage { display: block; }
+  .copy h1 { font-size: 36px; }
+  .lede { margin-top: var(--s-4); font-size: 14px; }
+  .ctas { margin-top: var(--s-5); gap: var(--s-5); }
+  .facts { margin-top: var(--s-6); padding-top: var(--s-4); grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .fact b { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="giant-wrap" aria-hidden="true"><div class="giant"><span class="g-glow">Aurora</span>Aurora</div><i class="streak"></i></div>
+  <div class="figure"><img src="photo.png" alt=""><i class="spill" aria-hidden="true"></i><i class="accent-light" aria-hidden="true"></i></div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand t-brand" href="#">Aurora</a>
+    <nav class="links t-label" aria-label="Main"><a href="#">Story</a><a href="#">Worlds</a><a href="#">Trailer</a><a href="#">Community</a></nav>
+    <a class="nav-cta t-label" href="#">Wishlist</a>
+  </header>
+
+  <p class="kicker t-label t-trim">An indie studio game · Only in VR</p>
+
+  <div class="stage">
+    <section class="copy">
+      <h1 class="t-h1">Step inside<br> the signal.</h1>
+      <p class="lede t-body">A sci-fi adventure set in a city that only exists while you're watching it.</p>
+      <div class="ctas">
+        <a class="btn t-label" href="#">Wishlist now <span aria-hidden="true">→</span></a>
+        <a class="cta2 t-label" href="#"><span class="tri" aria-hidden="true"></span>Watch trailer</a>
+      </div>
+    </section>
+    <div class="facts">
+      <div class="fact"><b class="t-stat">2027</b><span class="t-label t-trim">Release</span></div>
+      <div class="fact"><b class="t-stat">1–4</b><span class="t-label t-trim">Players · co-op</span></div>
+      <div class="fact"><b class="t-stat">30 h</b><span class="t-label t-trim">Campaign</span></div>
+    </div>
+    <a class="card" href="#">
+      <span class="thumb"><span class="play" aria-hidden="true"></span></span>
+      <span class="card-row t-label"><span>Official trailer</span><span>2:14</span></span>
+    </a>
+  </div>
+
+  <div class="grain-top" aria-hidden="true"></div>
+</main>
+<script>
+/* Fit the giant word so its ink runs margin to margin (capped at 34% of the height), and centre the ink, not the
+   letter boxes. Runs after the display font loads and on resize. */
+(function () {
+  var g = document.querySelector('.giant'), page = document.querySelector('.page');
+  if (!g || !page) return;
+  var word = g.lastChild.textContent.trim().toUpperCase();
+  function fit() {
+    var cs = getComputedStyle(page), pad = parseFloat(cs.paddingLeft), avail = page.clientWidth - 2 * pad;
+    var ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = '400 100px Michroma';
+    var m = ctx.measureText(word), ink = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+    var size = Math.min(100 * avail / ink, 0.34 * innerHeight), k = size / 100;
+    document.documentElement.style.setProperty('--fs-giant', size + 'px');
+    g.style.left = ((m.width - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft)) / 2 * k) + 'px';
+  }
+  (document.fonts ? document.fonts.load('400 100px Michroma') : Promise.resolve()).then(fit, fit);
+  addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
